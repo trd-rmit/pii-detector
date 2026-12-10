@@ -3,6 +3,32 @@
 A small model that finds personal information (PII) in text. It is DistilBERT fine-tuned for
 token classification on `pii_dataset.csv`, with a simple web app to try it.
 
+## Results
+
+Scored on 445 test essays that the model never saw during training (`python compare.py`,
+11 Dec 2026). "Original" is `distilbert-base-cased` before training, with a random label layer.
+"Trained" is the same model after 2 epochs of fine-tuning (about 5 minutes on a GPU).
+
+| | Original | Trained |
+|---|---|---|
+| **Overall F1** | 0.005 | **0.979** |
+| **Token-level F5** (recall-weighted) | 0.037 | **0.990** |
+
+```
+                           ORIGINAL                      TRAINED
+type             precision    recall        f1 precision    recall        f1  support
+NAME_STUDENT         0.003     0.024     0.005     0.992     0.991     0.991     1194
+EMAIL                0.004     0.703     0.009     0.969     0.997     0.983      377
+STREET_ADDRESS       0.000     0.000     0.000     0.975     0.924     0.949      341
+PHONE_NUM            0.000     0.000     0.000     0.959     0.947     0.953      246
+USERNAME             0.000     0.047     0.001     0.976     0.953     0.964       85
+URL_PERSONAL         0.000     0.000     0.000     1.000     0.972     0.986       71
+micro_avg            0.003     0.129     0.005     0.982     0.975     0.979     2314
+```
+
+The original model's scores are random guesses. Its EMAIL recall of 0.703 comes with a
+precision of 0.004, which means it labelled almost everything as an email.
+
 It detects 6 types: `NAME_STUDENT` (person names), `EMAIL`, `STREET_ADDRESS`, `PHONE_NUM`,
 `USERNAME`, `URL_PERSONAL`.
 
