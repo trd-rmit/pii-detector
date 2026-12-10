@@ -15,6 +15,7 @@ Downloads\archive\
     ├── prepare_data.py      splits the CSV into train / val / test
     ├── train.py             fine-tunes DistilBERT
     ├── evaluate.py          scores the model and a regex baseline on the test set
+    ├── compare.py           original model vs trained model, side by side
     ├── predict.py           try sentences in the terminal
     ├── app.py               web app (Gradio)
     ├── pii_common.py        shared code: labels, metrics, regex baseline, detection
@@ -131,6 +132,15 @@ python evaluate.py
 Prints the regex baseline, the trained model's scores on the 445 unseen test essays, and the
 first 10 mistakes. (Not yet run on this PC.) For reference, the regex baseline alone finds only
 about 29% of the PII, because it cannot detect names, addresses or usernames.
+
+### 9b. Compare the original model with the trained one
+
+```
+python compare.py
+```
+
+Scores the untrained `distilbert-base-cased` (with a random label layer, as it was before
+training) and your trained model side by side on the test set. Add `--limit 100` for a faster run.
 
 ### 10. Try your own sentences
 
