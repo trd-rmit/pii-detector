@@ -63,6 +63,9 @@ python prepare_data.py --csv ..\pii_dataset.csv --out data
 
 Expected output: `documents per split: {'train': 3553, 'val': 436, 'test': 445}`
 
+If you cloned this from GitHub, the dataset is inside the repository folder, so use
+`python prepare_data.py --csv pii_dataset.csv --out data` instead.
+
 The split is by person name, so the same person never appears in two splits.
 
 ### 6. Check the graphics card

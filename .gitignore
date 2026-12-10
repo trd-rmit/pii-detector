@@ -3,4 +3,3 @@ __pycache__/
 data/
 model/
 model_test/
-*.csv
